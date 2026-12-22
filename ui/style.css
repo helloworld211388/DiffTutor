@@ -1,0 +1,471 @@
+/* The workbench supplies fonts and colors, including custom and contrast themes. */
+:root {
+  --bg: var(--vscode-editor-background, Canvas);
+  --fg: var(--vscode-editor-foreground, CanvasText);
+  --muted: var(--vscode-descriptionForeground, color-mix(in srgb, var(--fg) 72%, var(--bg)));
+  --side: var(--vscode-sideBar-background, color-mix(in srgb, var(--fg) 4%, var(--bg)));
+  --line: var(--vscode-panel-border, color-mix(in srgb, var(--fg) 16%, var(--bg)));
+  --quiet: color-mix(in srgb, var(--fg) 10%, transparent);
+  --hover: var(--vscode-list-hoverBackground, var(--quiet));
+  --focus: var(--vscode-focusBorder, Highlight);
+  --accent: var(--vscode-textLink-foreground, LinkText);
+  --wash: color-mix(in srgb, var(--focus) 9%, transparent);
+  --positive: var(--vscode-testing-iconPassed, var(--vscode-gitDecoration-addedResourceForeground, green));
+  --negative: var(--vscode-testing-iconFailed, var(--vscode-errorForeground, firebrick));
+  --code-bg: var(--vscode-textCodeBlock-background, var(--side));
+  --mono: var(--vscode-editor-font-family, ui-monospace, monospace);
+  --caption: max(11px, .89rem);
+  --pad: clamp(18px, 4vw, 44px);
+  color-scheme: light dark;
+  font: var(--vscode-font-size, 13px)/1.6 var(--vscode-font-family, system-ui, sans-serif);
+}
+:lang(ko) body { word-break: keep-all }
+body.vscode-dark, body.vscode-high-contrast { color-scheme: dark }
+body.vscode-light, body.vscode-high-contrast-light { color-scheme: light }
+* { box-sizing: border-box }
+html, body, #root, .app, .history { height: 100% }
+body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); overflow: hidden; overflow-wrap: anywhere; -webkit-font-smoothing: antialiased }
+h1, h2, h3, p, ul, ol, pre, blockquote, fieldset { margin: 0 }
+h1, h2, h3, b, strong { font-weight: 600 }
+h1 { font-size: 1.75rem; line-height: 1.4; text-wrap: pretty }
+h2 { font-size: 1.22rem }
+h3 { font-size: 1.085rem }
+ul, ol { padding-inline-start: 1.6em }
+li + li { margin-top: .38em }
+svg { flex: none; width: 1.18rem; height: 1.18rem; stroke-width: 1.75 }
+button, input, textarea, select { font: inherit; color: inherit; min-width: 0 }
+button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  border: 1px solid transparent; border-radius: 4px; cursor: pointer;
+  padding: 4px 8px; line-height: 1.5; background: transparent; overflow-wrap: anywhere;
+}
+button:not(:disabled):hover { background: var(--vscode-toolbar-hoverBackground, var(--hover)) }
+button:disabled { opacity: .58; cursor: default }
+:focus-visible { outline: 1px solid var(--focus); outline-offset: 2px }
+.primary, .secondary {
+  border-color: var(--vscode-button-border, var(--vscode-contrastBorder, transparent));
+  padding-inline: 13px; min-height: 30px;
+}
+.primary { color: var(--vscode-button-foreground, HighlightText); background: var(--vscode-button-background, Highlight) }
+.primary:not(:disabled):hover { background: var(--vscode-button-hoverBackground, Highlight) }
+.secondary { color: var(--vscode-button-secondaryForeground, var(--fg)); background: var(--vscode-button-secondaryBackground, var(--quiet)) }
+.secondary:not(:disabled):hover { background: var(--vscode-button-secondaryHoverBackground, var(--hover)) }
+.link { color: var(--accent); padding-inline: 5px }
+.tool { width: 26px; height: 26px; padding: 0; flex: none }
+.actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px }
+.caption { color: var(--muted); font-size: var(--caption); font-weight: 400 }
+.muted { color: var(--muted) }
+.right, .stats i:first-child { color: var(--positive) }
+.incorrect, .stats i:last-child { color: var(--negative) }
+.scroll { overflow: auto; scrollbar-width: thin; scrollbar-color: var(--vscode-scrollbarSlider-background, var(--quiet)) transparent }
+.scroll:hover { scrollbar-color: var(--vscode-scrollbarSlider-hoverBackground, var(--muted)) transparent }
+main.scroll { scroll-padding-block: 48px 16px }
+.hint, .dialog {
+  z-index: 4; border: 1px solid var(--vscode-widget-border, var(--line));
+  color: var(--vscode-editorWidget-foreground, var(--fg)); background: var(--vscode-editorWidget-background, var(--side));
+  box-shadow: 0 3px 14px var(--vscode-widget-shadow, #0002);
+}
+.hint { font-size: var(--caption); max-width: min(280px, 95vw); padding: 4px 8px; border-radius: 3px }
+.scrim { position: fixed; inset: 0; background: #0005; z-index: 3 }
+.dialog {
+  position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(400px, 90vw);
+  max-height: 90vh; overflow: auto; padding: 22px; border-radius: 7px;
+}
+.dialog p { margin: 10px 0 22px }
+.dialog .actions { justify-content: flex-end }
+
+/* The toolbar and status stay reachable while the reading pane scrolls. */
+.app, .history, .filters, .content { display: flex; flex-direction: column; min-height: 0 }
+.layout, .filters, .content, main { flex: 1; min-width: 0; min-height: 0 }
+.layout, .bar, .repo, .bar-actions, .status, .loading { display: flex }
+.bar, .repo, .bar-actions, .status, .loading { gap: 8px; align-items: center }
+.bar {
+  min-height: 42px; border-bottom: 1px solid var(--line); padding: 6px 13px;
+  color: var(--vscode-foreground, var(--fg)); font-size: .95rem;
+}
+.repo { flex: 1; min-width: 0 }
+.repo span, .record-meta span, .meta b, .file > bdi, .question-row button span {
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0;
+}
+.repo svg, .repo span { color: var(--muted) }
+.bar-actions { gap: 2px }
+.bar-actions .settings { color: var(--muted); margin-left: 6px }
+.start-groups, .start-group { display: flex; align-items: center; gap: 4px }
+.start-groups { gap: 14px }
+.start-group { white-space: nowrap }
+.start-group + .start-group { padding-left: 14px; border-left: 1px solid var(--line) }
+.start-group > span { color: var(--muted); margin-right: 2px }
+.start { padding: 3px 6px; gap: 5px; border: 1px solid var(--line) }
+.start svg { color: var(--accent) }
+.status {
+  border-bottom: 1px solid var(--line); padding: 7px 14px; background: var(--wash);
+}
+.status > svg, .spinner { color: var(--accent) }
+.status span { flex: 1; max-height: 25vh; white-space: pre-wrap }
+.failure { background: color-mix(in srgb, var(--negative) 7%, transparent) }
+.failure > svg { color: var(--negative) }
+.loading { flex: 1; height: 100%; color: var(--muted); justify-content: center }
+.spinner { animation: spin 1.25s linear infinite }
+@keyframes spin { to { transform: rotate(360deg) } }
+.skeleton {
+  align-self: flex-start; margin: var(--pad); width: min(100%, 670px); height: 18px;
+  color: var(--quiet); background: currentColor; box-shadow: 0 42px, 0 76px;
+  border-radius: 4px; animation: pulse 1s ease-in-out infinite alternate;
+}
+@keyframes pulse { to { opacity: .35 } }
+
+/* Local history */
+.sidebar {
+  width: clamp(220px, 24vw, 280px); background: var(--side);
+  color: var(--vscode-sideBar-foreground, var(--fg)); border-right: 1px solid var(--vscode-sideBar-border, var(--line));
+}
+.history-controls { padding: 16px 14px 10px }
+.history h2, .search, .filters [role=tablist], .record-meta, .record-counts, .question-row, .history footer {
+  display: flex; align-items: center; gap: 7px;
+}
+.history h2 { font-size: 1rem; margin-bottom: 12px }
+.history h2 span, .nav button span {
+  background: var(--quiet); color: inherit; font-size: var(--caption); font-variant-numeric: tabular-nums;
+  border-radius: 8px; min-width: 17px; text-align: center; padding: 0 5px; line-height: 1.45; font-weight: 400;
+}
+.history svg { width: 1.04rem; height: 1.04rem }
+.history h2 svg { width: 1.17rem; height: 1.17rem }
+.search, .composer > div {
+  background: var(--vscode-input-background, var(--bg)); color: var(--vscode-input-foreground, var(--fg));
+  border: 1px solid var(--vscode-input-border, var(--line)); border-radius: 4px;
+}
+.search:focus-within, .composer > div:focus-within { border-color: var(--focus) }
+.search { padding: 3px 6px; min-height: 30px }
+.search svg { opacity: .8 }
+.search button { padding: 1px }
+.search input, .composer textarea {
+  background: transparent; padding: 0; flex: 1; border: 0; outline: none; width: 100%;
+}
+input::placeholder, textarea::placeholder { color: var(--vscode-input-placeholderForeground, var(--muted)) }
+.filters [role=tablist] { padding: 0 14px 10px; gap: 5px; border-bottom: 1px solid var(--line) }
+.filters [role=tab] { font-size: .95rem; padding: 2px 9px }
+.filters [role=tab][data-state=active] { background: var(--quiet); border-color: var(--vscode-contrastActiveBorder, transparent) }
+.history-list { flex: 1; outline-offset: -1px }
+.empty-list { color: var(--muted); padding: 24px 18px; text-wrap: pretty }
+.record { position: relative; padding-bottom: 7px; border-bottom: 1px solid var(--quiet) }
+.record:hover { background: var(--hover) }
+.record.current { background: var(--wash) }
+.record.current::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 2px; background: var(--focus) }
+.record-title, .question-row button:first-child { text-align: left; justify-content: flex-start; width: 100% }
+.record-title { padding: 12px 14px 5px; flex-direction: column; gap: 5px; align-items: stretch; outline-offset: -2px }
+.record-title:not(:disabled):hover { background: transparent }
+.record-title strong { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-weight: 500 }
+.record-meta, .record-counts, .history footer { color: var(--muted); font-size: var(--caption) }
+.record-meta { gap: 5px; width: 100% }
+.record-meta time { margin-inline-start: auto; white-space: nowrap }
+.question-row, .record-counts { padding-inline: 10px; gap: 4px }
+.question-row button:first-child { font-size: .94rem; color: var(--muted); padding: 3px 4px }
+.question-row .practice-link { flex: none; color: var(--accent); font-size: var(--caption); gap: 4px; padding: 3px 4px }
+.record-counts { flex-wrap: wrap }
+.record-counts button { padding: 3px 4px; gap: 5px }
+.history footer { border-top: 1px solid var(--line); padding: 9px 14px }
+
+/* Start and lesson */
+.welcome {
+  display: grid; place-items: center; min-height: 95%;
+  padding: clamp(24px, 5vh, 70px) var(--pad);
+}
+.welcome > div { width: min(100%, 385px); min-width: 0 }
+.welcome { grid-template-columns: minmax(0, 1fr) }
+.diff-mark { display: block; width: 82px; height: auto; color: var(--muted); margin-bottom: 20px }
+.front { fill: var(--bg) }
+.welcome p, .first-question p { color: var(--muted); margin-top: .5em }
+.start-options { margin: 23px 0 }
+.start-options button {
+  gap: 14px; justify-content: flex-start; padding: 12px 8px; border-radius: 0;
+  width: 100%; text-align: left; border-bottom: 1px solid var(--line);
+}
+.start-options button:first-child { border-top: 1px solid var(--line) }
+.start-options svg:first-child { width: 1.44rem; height: 1.44rem; color: var(--accent) }
+.start-options svg:last-child { margin-left: auto; color: var(--muted) }
+.start-options strong { font-size: 1.06rem }
+.start-options small { display: block; margin-top: 3px; color: var(--muted); font-size: .94rem }
+.page { max-width: 850px; margin: auto; padding: 24px var(--pad) 40px }
+.meta, .meta span, .truncated, .nav, .lesson h2, .turn h3, .first-question h2, .result h3 {
+  display: flex; align-items: center; gap: 8px;
+}
+.meta {
+  font-size: .93rem; color: var(--muted); margin-bottom: 10px;
+  flex-wrap: wrap; gap: 4px 14px; font-variant-numeric: tabular-nums;
+}
+.meta span { gap: 5px; min-width: 0 }
+.meta span:first-child { max-width: min(100%, 320px) }
+.meta b { font-weight: 500 }
+.meta .tool { margin-inline-start: auto }
+.meta i { font: .94em var(--mono) }
+.truncated { color: var(--vscode-editorWarning-foreground, var(--muted)); margin-top: 10px; font-size: .95rem }
+.nav {
+  position: sticky; top: -1px; z-index: 2; background: var(--bg); border-bottom: 1px solid var(--line);
+  margin: 12px 0 20px; gap: 18px; padding-top: 2px;
+}
+.nav button {
+  color: var(--muted); padding: 9px 4px; border-radius: 0; border-bottom-width: 2px; margin-bottom: -1px;
+  white-space: nowrap; outline-offset: -1px;
+}
+.nav button[data-state=active] { color: var(--fg); border-bottom-color: var(--focus) }
+.nav button[data-state=active] svg { color: var(--accent) }
+.prose { font-size: 1.045rem; line-height: 1.85; min-width: 0 }
+.prose > * + *, .concept ul { margin-top: .7em }
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
+  display: block; font-size: 1.06em; font-weight: 600; margin-block: .7em .2em;
+}
+.prose blockquote, .origin { padding: 5px 11px; color: var(--muted); border-left: 2px solid var(--vscode-textBlockQuote-border, var(--line)) }
+.prose hr { border: 0; border-top: 1px solid var(--line) }
+code, pre { font: .95em/1.65 var(--mono) }
+.prose code { color: var(--vscode-textPreformat-foreground, var(--fg)); background: var(--vscode-textPreformat-background, var(--quiet)); padding: 2px 4px; border-radius: 4px }
+.prose pre { white-space: pre-wrap; background: var(--code-bg); padding: 10px 13px; border-radius: 5px }
+.prose pre code { font-size: inherit; background: none; color: inherit; padding: 0 }
+.summary .prose { font-size: 1.08rem }
+.tour { margin: 26px 0 }
+.tour-heading { display: flex; gap: 2px 12px; flex-wrap: wrap; align-items: center; margin-bottom: 12px }
+.tour-heading .link { margin-inline-start: auto; font-size: .94rem }
+.tour h2 svg, .concept h2 svg, .turn h3 svg, .first-question h2 svg { color: var(--accent); width: 1.3rem; height: 1.3rem }
+.tour > ol { list-style: none; padding: 0 }
+.tour > ol > li { position: relative; margin: 0; padding: 0 0 22px 35px }
+.tour > ol > li:last-child { padding-bottom: 0 }
+.tour > ol > li:not(:last-child)::before {
+  content: ""; position: absolute; left: 11px; top: 26px; bottom: 3px; width: 1px; background: var(--line);
+}
+.node {
+  position: absolute; top: 0; left: 0; display: grid; place-items: center; width: 23px; height: 23px;
+  border: 1px solid color-mix(in srgb, var(--focus) 40%, transparent); border-radius: 50%;
+  color: var(--accent); background: var(--wash); font: 500 .91rem var(--mono);
+}
+.tour h3 { margin-bottom: 6px }
+.tour [data-role=support] h3 { font-size: 1rem; font-weight: 500 }
+.evidence-label { font-size: var(--caption); color: var(--muted); margin-right: 6px }
+.evidence-dot {
+  position: absolute; top: 7px; left: 8px; width: 7px; height: 7px;
+  border-radius: 50%; background: var(--muted);
+}
+.step-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; margin-top: 4px }
+.step-tools .source { max-width: 100%; color: var(--muted); margin-inline-start: auto; order: 1 }
+.step-tools .source:hover { color: var(--accent) }
+@media (max-width: 560px) {
+  .step-tools .filename { display: none }
+  .step-tools { column-gap: 9px }
+}
+.step-tools .syntax-hint { display: contents }
+.step-tools .topic-header { max-width: 100%; margin-block: 0 }
+.step-tools .topic-body { order: 3; width: 100%; margin-top: 6px }
+.code-toggle { color: var(--accent); font-size: .94rem; padding: 4px; margin-inline-start: -4px; gap: 3px }
+.code-toggle[aria-expanded=true] svg { transform: rotate(90deg) }
+.concept { padding: 21px 0 14px; border-top: 1px solid var(--line) }
+.concept h2 { margin-bottom: 10px }
+.concept h2 svg { color: var(--vscode-editorLightBulb-foreground, var(--accent)) }
+.lesson > .actions { margin-top: 14px }
+.refs { display: flex; flex-wrap: wrap; gap: 2px 10px; margin-top: 9px }
+.source {
+  display: flex; max-width: 100%; color: var(--accent); align-items: stretch; text-align: left;
+  flex-direction: column; gap: 0; padding: 3px 0; font-size: .94rem;
+}
+.file { display: flex; align-items: center; gap: 6px; min-width: 0 }
+.file svg { width: 1.04rem; height: 1.04rem }
+.file > bdi { text-align: left; font-family: var(--mono) }
+.excerpt {
+  order: 2; width: 100%; border: 1px solid var(--line); background: var(--code-bg);
+  border-radius: 5px; margin-top: 6px; padding: 6px 0; user-select: text;
+}
+.excerpt code {
+  padding: 0 10px 0 8px; display: flex; gap: 12px; border-left: 2px solid transparent;
+  font-size: 1rem; white-space: pre-wrap; tab-size: 2; border-radius: 0; background: transparent; color: var(--fg);
+}
+.excerpt code > span:last-child { min-width: 0; overflow-wrap: anywhere }
+.excerpt .code-focus { background: var(--wash); border-color: var(--focus) }
+.excerpt .code-focus .line-no { color: var(--accent); font-weight: 600 }
+.line-no { color: var(--vscode-editorLineNumber-foreground, var(--muted)); flex: none; user-select: none }
+.token-comment { color: var(--muted); font-style: italic }
+.token-string { color: var(--vscode-debugTokenExpression-string, var(--positive)) }
+.token-number { color: var(--vscode-debugTokenExpression-number, var(--positive)) }
+.token-keyword { color: var(--vscode-symbolIcon-keywordForeground, var(--accent)) }
+.token-function { color: var(--vscode-symbolIcon-functionForeground, var(--fg)) }
+
+/* Questions */
+.turn { scroll-margin-top: 10px; scroll-margin-bottom: 150px }
+.turn + .turn { border-top: 1px solid var(--line); margin-top: 18px; padding-top: 20px }
+.turn h3 { align-items: flex-start; margin-bottom: 12px; white-space: pre-wrap }
+.turn h3 svg { margin-top: 3px }
+.turn .link { margin: 8px 0 0 -6px }
+.reply-progress, .dots { display: flex; align-items: center; gap: 9px }
+.reply-progress { color: var(--muted); padding: 3px 0; min-height: 30px }
+.reply-progress .caption { white-space: nowrap; font-variant-numeric: tabular-nums }
+.dots { gap: 3px; color: var(--accent) }
+.dots i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; animation: pulse .75s ease-in-out infinite alternate }
+.dots i:nth-child(2) { animation-delay: .18s }
+.dots i:nth-child(3) { animation-delay: .36s }
+.composer .secondary svg { width: .85rem; height: .85rem; fill: currentColor }
+.suggestion {
+  display: flex; text-align: left; justify-content: flex-start; width: fit-content;
+  margin: 10px 0 0; gap: 9px; border-color: var(--line); padding: 9px 12px;
+}
+.suggestion svg { color: var(--accent) }
+.first-question > p { margin-bottom: 16px }
+.composer { position: sticky; bottom: 0; margin-bottom: -22px; background: var(--bg); padding-block: 16px 18px }
+.composer > div { border-radius: 7px; padding: 10px }
+.composer textarea { resize: vertical; display: block; min-height: 3.2em; max-height: 25vh; margin-bottom: 5px; line-height: 1.6 }
+.composer .actions { justify-content: space-between }
+.composer .actions .caption { color: inherit; opacity: .8 }
+
+/* Exercises */
+.quiz-tools { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px }
+.quiz-tools button { flex: none }
+.select-wrap { position: relative; min-width: 0; max-width: 335px; display: flex; align-items: center }
+.select-wrap select {
+  width: 100%; appearance: none; cursor: pointer; padding: 5px 28px 5px 9px; text-overflow: ellipsis;
+  color: var(--vscode-dropdown-foreground, var(--fg)); background: var(--vscode-dropdown-background, var(--side));
+  border: 1px solid var(--vscode-dropdown-border, var(--line)); border-radius: 4px;
+}
+.select-wrap svg { position: absolute; right: 7px; pointer-events: none }
+.origin span { font-size: var(--caption); color: var(--accent); margin-right: 9px }
+.origin { display: block; text-align: left; margin-bottom: 18px; border-left-color: var(--focus); border-radius: 0 }
+.stem .prose { font-size: 1.12rem; font-weight: 500 }
+.exercise fieldset { border: 0; min-width: 0; padding: 0; margin-block: 16px }
+.option {
+  display: flex; gap: 12px; align-items: flex-start; position: relative; padding: 12px 14px;
+  border: 1px solid var(--line); border-radius: 5px;
+}
+.option + .option { margin-top: 9px }
+.option input { position: absolute; margin: 0; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer }
+.option input:disabled { cursor: default }
+.option:has(:focus-visible) { outline: 1px solid var(--focus); outline-offset: 2px }
+fieldset:enabled .option:not(.chosen):hover { background: var(--hover) }
+.option > svg { margin-inline-start: auto; margin-top: 4px; color: var(--accent) }
+.option .letter {
+  color: var(--muted); background: var(--quiet); min-width: 24px;
+  line-height: 24px; text-align: center; font-family: var(--mono); border-radius: 4px;
+}
+.option.chosen { background: var(--wash); border-color: var(--focus) }
+.option.chosen .letter { background: var(--focus); color: var(--vscode-button-foreground, HighlightText) }
+.option.correct { --tone: var(--positive) }
+.option.wrong { --tone: var(--negative) }
+.option:is(.correct, .wrong) { background: color-mix(in srgb, var(--tone) 7%, transparent); border-color: var(--tone) }
+.option:is(.correct, .wrong) .letter { background: var(--bg); color: var(--tone) }
+.option:is(.correct, .wrong) svg { color: var(--tone) }
+.result { scroll-margin-top: 10px; margin: 22px 0 16px; outline: 0 }
+.result h3 { margin-bottom: 12px; flex-wrap: wrap }
+.result h3 span { font-size: .95rem; font-weight: 400; color: var(--muted) }
+.result .caption, .result .prose + .prose { margin-top: .6em }
+.quiz-sources { margin-top: 24px }
+
+@media (max-width: 740px) {
+  .sidebar { width: 100%; border: 0 }
+  .sidebar:not([hidden]) + .content { display: none }
+  .page { padding-top: 16px }
+  .meta { gap: 4px 10px }
+  .nav { gap: 10px }
+  .bar { padding-inline: 9px }
+}
+@media (max-width: 510px) {
+  :root { --pad: 15px }
+  .repo svg, .settings span { display: none }
+  h1 { font-size: 1.5rem }
+  .meta span:first-child { max-width: 100% }
+  .nav { margin: 10px 0 16px; gap: 8px }
+  .nav button { gap: 5px }
+  .tour > ol > li { padding-left: 0 }
+  .tour > ol > li:not(:last-child)::before { display: none }
+  .tour h3 { padding-inline-start: 31px; min-height: 23px }
+  .option { padding: 10px; gap: 9px }
+  .status { padding: 6px 9px; gap: 6px }
+  .composer .caption { display: none }
+  .composer .actions { justify-content: flex-end }
+}
+@media (max-width: 345px) {
+  :root { --pad: 12px }
+  .nav button svg { display: none }
+  .nav { gap: 5px; flex-wrap: wrap }
+  .nav button { flex: none; font-size: .94rem; padding-inline: 2px }
+  .actions { gap: 5px }
+}
+@media (max-height: 460px) {
+  .composer { position: static }
+  .history-controls { padding-block: 7px }
+  .history h2, .history footer { display: none }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spinner, .skeleton, .dots i { animation: none }
+}
+:is(body.vscode-high-contrast, body.vscode-high-contrast-light) {
+  --line: var(--vscode-contrastBorder, currentColor);
+  --quiet: var(--bg);
+}
+:is(body.vscode-high-contrast, body.vscode-high-contrast-light) :is(.record, .nav, .excerpt) { border-color: var(--line) }
+:is(body.vscode-high-contrast, body.vscode-high-contrast-light) :is(button:hover, :focus-visible, .current) {
+  outline: 1px solid var(--vscode-contrastActiveBorder, var(--focus));
+  outline-offset: -1px;
+}
+
+/* Model selector and the compact activity bar view share one study session. */
+.bar-actions .settings { border: 1px solid var(--line); padding-inline: 7px; min-height: 26px }
+.bar-actions .settings span { max-width: min(205px, 21vw); overflow: hidden; white-space: nowrap; text-overflow: ellipsis }
+.bar-actions .settings .effort { color: var(--accent); flex: none; border-left: 1px solid var(--line); padding-left: 6px }
+.bar-actions .settings svg:last-child { width: 13px }
+.coverage { margin: 12px 0; font-size: .94rem; color: var(--muted) }
+.coverage:not(.limited):has(details:not([open])) { display: flex; align-items: center; flex-wrap: wrap; gap: 0 10px }
+.coverage:not(.limited) details:not([open]) + .coverage-actions { margin: 0 }
+.coverage.limited { background: var(--wash); border-left: 2px solid var(--focus); padding: 7px 10px }
+.coverage summary { display: flex; align-items: center; gap: 6px; width: fit-content; cursor: pointer }
+.coverage summary:hover { color: var(--accent) }
+.coverage summary::-webkit-details-marker { display: none }
+.coverage details:not([open]) summary svg { transform: rotate(-90deg) }
+.coverage .file-list { display: grid; grid-template-columns: minmax(4em, auto) 1fr; gap: 8px; margin-block: 7px }
+.file-list > div { font-family: var(--mono); color: var(--fg); overflow-wrap: anywhere; min-width: 0 }
+.coverage-actions { display: flex; flex-wrap: wrap; align-items: center; margin-top: 3px }
+.coverage-actions button { padding: 2px 4px }
+@media (max-width: 620px) {
+  .bar-actions .settings { margin-left: 3px; gap: 2px; padding-inline: 4px }
+  .bar-actions .settings span { display:none }
+}
+@media (max-width: 410px) {
+  .bar { padding-inline: 5px; gap: 4px }
+  .bar-actions { flex-shrink: 0; gap: 0 }
+  .welcome { padding-block: 16px }
+  .diff-mark { width: 60px; margin-bottom: 12px }
+  .start-options { margin-block: 16px }
+  .start-options button { padding: 10px 2px; gap: 9px }
+  .start-options strong { font-size: 1rem }
+  .start-options small { font-size: var(--caption) }
+}
+@media (max-width: 255px) {
+  .repo, .settings svg:last-child { display: none }
+  .bar { justify-content: space-between; flex-wrap: wrap }
+  .start-options svg:last-child { display: none }
+}
+.coverage details[open] { max-height: min(34vh, 320px); overflow: auto; scrollbar-width: thin }
+.coverage details[open] summary { position: sticky; top: 0; width: 100%; background: var(--bg); padding-block: 3px }
+.bar-actions .reading { display: inline-flex; gap: 5px; align-items: center; width: auto; padding: 4px 7px; color: var(--muted) }
+.reading-note { color: var(--muted); font-size: var(--caption); margin-block: 5px; overflow-wrap: anywhere }
+.reading-note summary { cursor: pointer; color: var(--accent) }
+.reading-note details > div { font-family: var(--mono); padding-left: 12px }
+.coverage details > p { margin-block: 6px }
+@media (max-width: 1050px) {
+  .start svg { display: none }
+  .start-groups { gap: 8px }
+  .start-group + .start-group { padding-left: 8px }
+}
+@media (max-width: 920px) {
+  .bar:has(.start-groups) .settings span { display: none }
+}
+@media (max-width: 740px) {
+  .bar { flex-wrap: wrap; row-gap: 5px }
+  .start-groups { order: 1; flex-basis: 100%; justify-content: center; flex-wrap: wrap }
+}
+@media (max-width: 475px) {
+  .start-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px }
+  .start-group { display: grid; grid-template-columns: auto auto; gap: 3px; text-align: center }
+  .start-group > span { grid-column: 1 / -1; margin: 0 }
+  .start-group + .start-group { padding-left: 4px }
+  .start { padding: 2px; font-size: var(--caption) }
+}
+@media (max-width: 255px) {
+  .start-group { grid-template-columns: auto }
+}
+@media (max-width: 360px) {
+  .bar .repo { display: none }
+  .bar-actions .settings svg:last-child { display: none }
+}

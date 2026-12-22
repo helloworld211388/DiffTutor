@@ -1,0 +1,39 @@
+/* Contextual, progressively disclosed syntax. Keep the code itself clickable. */
+.topic-header, .topic-actions, .history-scopes, .topic-metric, .foreign-preview .history-controls,
+.foreign-preview .history-controls span { display: flex; align-items: center; gap: 5px }
+.topic-header, .topic-actions { flex-wrap: wrap }
+.topic-header { margin: 0 -4px 3px }
+.topic-header h2 { min-width: 0 }
+.topic .topic-header h2 { margin-bottom: 0 }
+.topic-header .tool { margin-left: auto }
+.topic-header .topic-toggle { justify-content: flex-start; text-align: left; padding: 4px; max-width: 100% }
+.topic-toggle[aria-expanded=true] .chevron { transform: rotate(90deg) }
+.topic-header .chevron { width: 1rem; height: 1rem; color: var(--muted) }
+.topic-actions, .topic-header > .link { font-size: .94rem }
+.topic-actions { margin: 6px -5px 0; color: var(--muted); gap: 0 4px }
+.topic-actions button { padding: 4px 5px }
+.topic-actions svg { width: 1.08rem; height: 1.08rem }
+.syntax-hint { margin-top: 3px }
+.syntax-hint .topic-toggle { color: var(--accent); font-size: .94rem }
+.syntax-hint .topic-body {
+  background: var(--wash); border-left: 2px solid var(--focus);
+  padding: 10px 12px; border-radius: 0 4px 4px 0;
+}
+.syntax-hint .topic-body .prose { font-size: 1rem }
+.history-scopes { margin: -4px 0 10px }
+.history-scopes button:not(.tool) { flex: 1; padding: 3px 4px; font-size: .95rem }
+.history-scopes button[aria-pressed=true] { background: var(--wash); border-color: var(--focus) }
+.history .filters [role=tablist] { gap: 3px; flex-wrap: wrap }
+.history .filters [role=tab] { flex: 1 0 auto; padding-inline: 4px }
+.topic-stat .record-title small { font-size: var(--caption); color: var(--muted) }
+.topic-stat .topic-metric { justify-content: space-between; font-size: .94rem; color: var(--accent) }
+.topic-stat .record-counts { padding-inline: 15px }
+.topic-stats-help { padding: 11px 14px; border-bottom: 1px solid var(--line) }
+.topic-focus { margin-top: 6px; max-width: 100%; text-align: left }
+.foreign-preview .history-controls { border-bottom: 1px solid var(--line); justify-content: space-between; flex-wrap: wrap }
+.foreign-preview .history-list { padding: 12px 14px }
+.foreign-preview .history-list h2 { display: block; margin-top: 6px }
+.foreign-preview .history-list .prose, .foreign-preview .history-list h3 { font-size: 1rem }
+.foreign-preview h3 + .prose { margin-top: 5px }
+.foreign-preview .history-list section { padding-top: 12px; margin-top: 12px; border-top: 1px solid var(--quiet) }
+.topic-stat .question-row b { margin-left: auto; color: var(--accent); font-size: var(--caption); flex: none }

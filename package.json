@@ -1,0 +1,507 @@
+{
+  "name": "git-diff-explainer",
+  "displayName": "DiffTutor",
+  "description": "%description%",
+  "version": "0.6.0",
+  "publisher": "difftutor",
+  "icon": "media/icon.png",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": ["Education", "Other"],
+  "keywords": ["git", "diff", "code review", "AI", "learning", "commit", "vibe coding", "代码审阅", "源码学习"],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./src/extension.js",
+  "contributes": {
+    "configurationDefaults": {
+      "diffEditor.codeLens": true
+    },
+    "commands": [
+      {
+        "command": "gitDiffExplainer.open",
+        "title": "%command.open%",
+        "icon": "$(book)"
+      },
+      {
+        "command": "gitDiffExplainer.workspace",
+        "title": "%command.workspace%"
+      },
+      {
+        "command": "gitDiffExplainer.files",
+        "title": "%command.files%"
+      },
+      {
+        "command": "gitDiffExplainer.commit",
+        "title": "%command.commit%"
+      },
+      {
+        "command": "gitDiffExplainer.explainHunk",
+        "title": "%command.explainHunk%"
+      },
+      {
+        "command": "gitDiffExplainer.setApiKey",
+        "title": "%command.setApiKey%"
+      },
+      {
+        "command": "gitDiffExplainer.clearApiKey",
+        "title": "%command.clearApiKey%"
+      },
+      {
+        "command": "gitDiffExplainer.refresh",
+        "title": "%command.refresh%"
+      },
+      {
+        "command": "gitDiffExplainer.diagnoseCurrentFile",
+        "title": "%command.diagnoseCurrentFile%"
+      },
+      {
+        "command": "gitDiffExplainer.explainFile",
+        "title": "%command.explainFile%",
+        "icon": "$(book)"
+      },
+      {
+        "command": "gitDiffExplainer.commitFiles",
+        "title": "%command.commitFiles%"
+      },
+      {
+        "command": "gitDiffExplainer.model",
+        "title": "%command.model%",
+        "icon": "$(settings-gear)"
+      },
+      {
+        "command": "gitDiffExplainer.side",
+        "title": "%command.side%",
+        "icon": "$(layout-sidebar-left)"
+      },
+      {
+        "command": "gitDiffExplainer.expand",
+        "title": "%command.expand%",
+        "icon": "$(go-to-file)"
+      },
+      {
+        "command": "gitDiffExplainer.explainStaged",
+        "title": "%command.explainStaged%",
+        "icon": "$(book)"
+      },
+      {
+        "command": "gitDiffExplainer.explainWorking",
+        "title": "%command.explainWorking%",
+        "icon": "$(book)"
+      },
+      {
+        "command": "gitDiffExplainer.reading",
+        "title": "%command.reading%"
+      }
+    ],
+    "menus": {
+      "scm/title": [
+        {
+          "command": "gitDiffExplainer.open",
+          "when": "scmProvider == git",
+          "group": "navigation@9"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "gitDiffExplainer.expand",
+          "when": "false"
+        },
+        {
+          "command": "gitDiffExplainer.explainHunk",
+          "when": "false"
+        },
+        {
+          "command": "gitDiffExplainer.explainStaged",
+          "when": "false"
+        },
+        {
+          "command": "gitDiffExplainer.explainWorking",
+          "when": "false"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "gitDiffExplainer.explainFile",
+          "when": "isWorkspaceTrusted && (resourceScheme == file || resourceScheme == git || resourceScheme == gitlens)",
+          "group": "navigation@8"
+        }
+      ],
+      "scm/resourceState/context": [
+        {
+          "command": "gitDiffExplainer.explainStaged",
+          "when": "scmProvider == git && scmResourceGroup == index",
+          "group": "inline@8"
+        },
+        {
+          "command": "gitDiffExplainer.explainStaged",
+          "when": "scmProvider == git && scmResourceGroup == index",
+          "group": "2_view@8"
+        },
+        {
+          "command": "gitDiffExplainer.explainWorking",
+          "when": "scmProvider == git && (scmResourceGroup == workingTree || scmResourceGroup == untracked)",
+          "group": "inline@8"
+        },
+        {
+          "command": "gitDiffExplainer.explainWorking",
+          "when": "scmProvider == git && (scmResourceGroup == workingTree || scmResourceGroup == untracked)",
+          "group": "2_view@8"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "gitDiffExplainer.expand",
+          "when": "view == gitDiffExplainer.sidebar",
+          "group": "navigation@1"
+        }
+      ]
+    },
+    "configuration": [
+      {
+        "id": "difftutor.general",
+        "title": "%difftutor.general%",
+        "order": 1,
+        "properties": {
+          "difftutor.readingMode": {
+            "type": "string",
+            "enum": [
+              "quick",
+              "smart",
+              "deep"
+            ],
+            "enumDescriptions": [
+              "%mode.quick.description%",
+              "%mode.smart.description%",
+              "%mode.deep.description%"
+            ],
+            "default": "smart",
+            "description": "%setting.readingMode%",
+            "scope": "application",
+            "enumItemLabels": [
+              "%mode.quick%",
+              "%mode.smart%",
+              "%mode.deep%"
+            ],
+            "order": 1
+          },
+          "difftutor.outputLanguage": {
+            "type": "string",
+            "default": "",
+            "description": "%setting.outputLanguage%",
+            "scope": "application",
+            "order": 2
+          },
+          "difftutor.showOnlyInDiffEditor": {
+            "type": "boolean",
+            "default": false,
+            "description": "%setting.showOnlyInDiffEditor%",
+            "scope": "application",
+            "order": 3
+          }
+        }
+      },
+      {
+        "id": "difftutor.models",
+        "title": "%difftutor.models%",
+        "order": 2,
+        "properties": {
+          "difftutor.provider": {
+            "type": "string",
+            "default": "codex",
+            "description": "%setting.provider%",
+            "scope": "application",
+            "enum": [
+              "codex",
+              "claude",
+              "gemini",
+              "opencode",
+              "api",
+              "anthropic",
+              "geminiApi",
+              "chat"
+            ],
+            "enumDescriptions": [
+              "%provider.codex%",
+              "%provider.claude%",
+              "%provider.gemini%",
+              "%provider.opencode%",
+              "%provider.api%",
+              "%provider.anthropic%",
+              "%provider.geminiApi%",
+              "%provider.chat%"
+            ],
+            "enumItemLabels": [
+              "Codex CLI",
+              "Claude Code",
+              "Gemini CLI",
+              "OpenCode CLI",
+              "Responses API",
+              "Claude API",
+              "Gemini API",
+              "%provider.chat.label%"
+            ],
+            "order": 1,
+            "tags": [
+              "advanced"
+            ]
+          },
+          "difftutor.codexModel": {
+            "type": "string",
+            "default": "",
+            "description": "%setting.codexModel%",
+            "scope": "application",
+            "order": 2,
+            "tags": [
+              "advanced"
+            ]
+          },
+          "difftutor.claudeModel": {
+            "type": "string",
+            "default": "",
+            "description": "%setting.claudeModel%",
+            "scope": "application",
+            "order": 3,
+            "tags": [
+              "advanced"
+            ]
+          },
+          "difftutor.geminiModel": {
+            "type": "string",
+            "default": "",
+            "description": "%setting.geminiModel%",
+            "scope": "application",
+            "order": 4,
+            "tags": [
+              "advanced"
+            ]
+          },
+          "difftutor.opencodeModel": {
+            "type": "string",
+            "default": "",
+            "description": "%setting.opencodeModel%",
+            "scope": "application",
+            "order": 5,
+            "tags": [
+              "advanced"
+            ]
+          },
+          "difftutor.model": {
+            "type": "string",
+            "default": "",
+            "description": "%setting.model%",
+            "scope": "application",
+            "order": 6,
+            "tags": [
+              "advanced"
+            ]
+          },
+          "difftutor.anthropicModel": {
+            "type": "string",
+            "default": "",
+            "description": "%setting.anthropicModel%",
+            "scope": "application",
+            "order": 7,
+            "tags": [
+              "advanced"
+            ]
+          },
+          "difftutor.geminiApiModel": {
+            "type": "string",
+            "default": "",
+            "description": "%setting.geminiApiModel%",
+            "scope": "application",
+            "order": 8,
+            "tags": [
+              "advanced"
+            ]
+          },
+          "difftutor.chatModel": {
+            "type": "string",
+            "default": "",
+            "description": "%setting.chatModel%",
+            "scope": "application",
+            "order": 9,
+            "tags": [
+              "advanced"
+            ]
+          }
+        }
+      },
+      {
+        "id": "difftutor.clients",
+        "title": "%difftutor.clients%",
+        "order": 3,
+        "properties": {
+          "difftutor.codexPath": {
+            "type": "string",
+            "default": "",
+            "description": "%setting.codexPath%",
+            "scope": "application",
+            "order": 1,
+            "tags": [
+              "advanced"
+            ]
+          },
+          "difftutor.claudePath": {
+            "type": "string",
+            "default": "",
+            "description": "%setting.claudePath%",
+            "scope": "application",
+            "order": 2,
+            "tags": [
+              "advanced"
+            ]
+          },
+          "difftutor.geminiPath": {
+            "type": "string",
+            "default": "",
+            "description": "%setting.geminiPath%",
+            "scope": "application",
+            "order": 3,
+            "tags": [
+              "advanced"
+            ]
+          },
+          "difftutor.opencodePath": {
+            "type": "string",
+            "default": "",
+            "description": "%setting.opencodePath%",
+            "scope": "application",
+            "order": 4,
+            "tags": [
+              "advanced"
+            ]
+          }
+        }
+      },
+      {
+        "id": "difftutor.endpoints",
+        "title": "%difftutor.endpoints%",
+        "order": 4,
+        "properties": {
+          "difftutor.baseUrl": {
+            "type": "string",
+            "default": "https://api.openai.com/v1",
+            "description": "%setting.baseUrl%",
+            "scope": "application",
+            "order": 1,
+            "tags": [
+              "advanced"
+            ]
+          },
+          "difftutor.anthropicBaseUrl": {
+            "type": "string",
+            "default": "https://api.anthropic.com/v1",
+            "description": "%setting.anthropicBaseUrl%",
+            "scope": "application",
+            "order": 2,
+            "tags": [
+              "advanced"
+            ]
+          },
+          "difftutor.geminiBaseUrl": {
+            "type": "string",
+            "default": "https://generativelanguage.googleapis.com/v1beta",
+            "description": "%setting.geminiBaseUrl%",
+            "scope": "application",
+            "order": 3,
+            "tags": [
+              "advanced"
+            ]
+          },
+          "difftutor.chatBaseUrl": {
+            "type": "string",
+            "default": "https://api.openai.com/v1",
+            "description": "%setting.chatBaseUrl%",
+            "scope": "application",
+            "order": 4,
+            "tags": [
+              "advanced"
+            ]
+          }
+        }
+      },
+      {
+        "id": "difftutor.requests",
+        "title": "%difftutor.requests%",
+        "order": 5,
+        "properties": {
+          "difftutor.timeoutSeconds": {
+            "type": "number",
+            "default": 90,
+            "description": "%setting.timeoutSeconds%",
+            "scope": "application",
+            "minimum": 5,
+            "maximum": 600,
+            "order": 1,
+            "tags": [
+              "advanced"
+            ]
+          },
+          "difftutor.contextWindowTokens": {
+            "type": "integer",
+            "default": 0,
+            "minimum": 0,
+            "maximum": 4000000,
+            "description": "%setting.contextWindowTokens%",
+            "scope": "application",
+            "order": 2,
+            "tags": [
+              "advanced"
+            ]
+          }
+        }
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "gitDiffLearning",
+          "title": "DiffTutor",
+          "icon": "media/learn.svg"
+        }
+      ]
+    },
+    "views": {
+      "gitDiffLearning": [
+        {
+          "type": "webview",
+          "id": "gitDiffExplainer.sidebar",
+          "name": "DiffTutor",
+          "contextualTitle": "DiffTutor"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build.js",
+    "vscode:prepublish": "npm run build",
+    "test": "node --test test/*.test.js",
+    "package": "vsce package --no-dependencies --allow-missing-repository --readme-path docs/marketplace.md"
+  },
+  "devDependencies": {
+    "@radix-ui/react-alert-dialog": "^1.2.6",
+    "@radix-ui/react-tabs": "^1.2.6",
+    "@radix-ui/react-tooltip": "^1.5.1",
+    "@vscode/vsce": "^3.6.0",
+    "esbuild": "^0.28.2",
+    "gpt-tokenizer": "4.1.2",
+    "lucide-react": "^1.94.0",
+    "playwright-core": "^1.66.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-markdown": "^10.1.0"
+  },
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    },
+    "virtualWorkspaces": {
+      "supported": false
+    }
+  }
+}
