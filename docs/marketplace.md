@@ -4,6 +4,8 @@
 
 ## English
 
+**DiffTutor is open source.** You can find the source code on [GitHub](https://github.com/helloworld211388/DiffTutor). We welcome [feedback and suggestions](https://github.com/helloworld211388/DiffTutor/issues) and [pull requests](https://github.com/helloworld211388/DiffTutor/pulls).
+
 **Learn from the code AI writes, whether you’re new to programming or new to a stack.**
 
 When you’re shipping features faster than you can read the code, it’s easy to miss what made a solution work. DiffTutor turns Git changes in your project into short lessons you can check against the source. Understanding those decisions also makes the next review faster.
@@ -21,6 +23,8 @@ Requests send selected changes, relevant code, and necessary context to your cho
 3. Choose **Explain a past commit**. You can also click **Explain this diff** above a changed block.
 
 ## 简体中文
+
+**DiffTutor 已开源。** 源码已上传至 [GitHub](https://github.com/helloworld211388/DiffTutor)。欢迎在 [Issues](https://github.com/helloworld211388/DiffTutor/issues) 中提出意见和建议，也欢迎通过 [Pull Request](https://github.com/helloworld211388/DiffTutor/pulls) 参与开发。
 
 **为“初级程序员”铺好成长之路的 VS Code 扩展。**
 
@@ -40,6 +44,8 @@ Requests send selected changes, relevant code, and necessary context to your cho
 
 ## 日本語
 
+**DiffTutor はオープンソースです。** [GitHub](https://github.com/helloworld211388/DiffTutor) でソースコードを公開しています。ご意見やご提案は [Issues](https://github.com/helloworld211388/DiffTutor/issues) にお寄せください。[プルリクエスト](https://github.com/helloworld211388/DiffTutor/pulls)も歓迎します。
+
 **初めてコードを書く人にも、新しい技術に挑む経験者にも。**
 
 AI が書いたコードが動いたと思ったら、もう次のタスクが待っている。そんなときに、普段読んでいる Git の差分から、次にも使える考え方を学べるのが DiffTutor です。変更の意図が分かるとレビューもはかどります。
@@ -57,6 +63,8 @@ AI が書いたコードが動いたと思ったら、もう次のタスクが�
 3. 「過去のコミットを解説」を選ぶか、コード上の「この差分を解説」をクリックします。
 
 ## 한국어
+
+**DiffTutor는 오픈 소스입니다.** [GitHub](https://github.com/helloworld211388/DiffTutor)에 소스 코드를 공개했습니다. [Issues](https://github.com/helloworld211388/DiffTutor/issues)에 의견이나 제안을 남겨 주세요. [풀 리퀘스트](https://github.com/helloworld211388/DiffTutor/pulls)를 통한 기여도 환영합니다.
 
 **처음 코딩을 시작할 때도, 새로운 기술 앞에서 다시 초보가 될 때도 함께 배우는 VS Code 확장 프로그램입니다.**
 
